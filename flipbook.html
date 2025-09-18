@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <title>Wenxin Interior Design</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="jquery-3.6.0.min.js"></script>
+  <script src="turn.min.js"></script>
+
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.worker.min.js";
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="navbar-left">
+      <a href=""><img class="logo" src="LOGO001.png" alt="Logo" /></a>
+    </div>
+    <div class="navbar-center">
+      <a href="/catalogues.html" class="icon-link catalogues-link">
+        <i class="fas fa-arrow-left"></i> Catalogues
+      </a>
+      <button onclick="goToPage(1)" id="firstBtn"><i class="fas fa-backward-fast"></i></button>
+      <button onclick="goToPreviousPage()" id="prevBtn"><i class="fas fa-arrow-left"></i></button>
+      <span id="page-num">Page 1 of 100</span>
+      <button onclick="goToNextPage()" id="nextBtn"><i class="fas fa-arrow-right"></i></button>
+      <button onclick="goToLastPage()" id="lastBtn"><i class="fas fa-forward-fast"></i></button>
+      <button onclick="zoomIn()"><i class="fas fa-magnifying-glass-plus"></i></button>
+      <button onclick="zoomOut()"><i class="fas fa-magnifying-glass-minus"></i></button>
+      <button onclick="toggleThumbnails()"><i class="fas fa-table-cells-large"></i></button>
+      <button onclick="resetZoom()"><i class="fas fa-magnifying-glass-arrow-right"></i></button>
+      <button onclick="togglePalm()" id="palmBtn"><i class="fas fa-hand-paper"></i></button>
+    </div>
+    <span id="zoom-display">Zoom: 100%</span>
+  </div>
+
+  <!-- LOADING -->
+  <div id="loading">Loading ...</div>
+
+  <!-- FLIPBOOK -->
+  <main id="flipbook-container">
+    <div id="flipbook"></div>
+  </main>
+
+  <!-- Left & Right Nav Bars -->
+  <div id="prev-bar" class="flipbar"><i class="fas fa-chevron-left"></i></div>
+  <div id="next-bar" class="flipbar"><i class="fas fa-chevron-right"></i></div>
+
+  <!-- Thumbnails -->
+  <div id="thumbnails" style="display:none;"></div>
+
+  <!-- Mini-map -->
+  <div id="mini-map">
+    <canvas id="mini-map-canvas"></canvas>
+    <div id="mini-map-viewport"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
